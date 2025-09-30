@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Afonso Henrique Arruda Gesualdi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -60.6, "left": -16.4, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 192.6, "left": -10.2, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 34.8, "left": 71, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led2", "top": 44.4, "left": 167, "attrs": { "color": "green" } },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 21.6,
+      "left": 328.2,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 90.35,
+      "left": 28.8,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 90.35,
+      "left": 124.8,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "r2:1", "bb1:bn.10", "black", [ "v0" ] ],
+    [ "r1:1", "bb1:bn.2", "black", [ "v0" ] ],
+    [ "led1:A", "uno:4", "green", [ "v96", "h111.3" ] ],
+    [ "led2:A", "uno:3", "green", [ "v76.8", "h24.8" ] ],
+    [ "uno:GND.1", "bb1:bn.1", "black", [ "v-19.2", "h-86.1", "v-46.7" ] ],
+    [ "uno:5V", "bb1:bp.1", "red", [ "v28.7", "h-188.2", "v-287.1" ] ],
+    [ "bz1:2", "bb1:bp.25", "green", [ "v0" ] ],
+    [ "uno:5", "bz1:1", "black", [ "v-48", "h157.4" ] ],
+    [ "led1:A", "bb1:10b.h", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:9b.h", "", [ "$bb" ] ],
+    [ "led2:A", "bb1:20b.i", "", [ "$bb" ] ],
+    [ "led2:C", "bb1:19b.i", "", [ "$bb" ] ],
+    [ "r1:1", "bb1:3b.j", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:9b.j", "", [ "$bb" ] ],
+    [ "r2:1", "bb1:13b.j", "", [ "$bb" ] ],
+    [ "r2:2", "bb1:19b.j", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
